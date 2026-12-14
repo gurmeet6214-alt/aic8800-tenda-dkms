@@ -2,6 +2,11 @@ EXTRA_CFLAGS += $(USER_EXTRA_CFLAGS)
 EXTRA_CFLAGS += -Wno-implicit-fallthrough
 #EXTRA_CFLAGS += -Wno-unused-variable
 
+# Ubuntu backported the extra net_device argument to some older kernels.
+ifneq ($(shell awk '/\(\*set_monitor_channel\)/,/;/' $(srctree)/include/net/cfg80211.h | grep -q net_device && echo yes),)
+ccflags-y += -DTENDA_MONITOR_HAS_DEV
+endif
+
 RWNX_VERS_NUM := 6.4.3.0
 
 CONFIG_AIC8800_WLAN_SUPPORT = m
